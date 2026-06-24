@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D2T1</title>
+    <style>
+      div {
+        padding: 10px;
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Events</h1>
+    <h2>Bubbling and Capturing</h2>
+    <div id="outer-div">
+      <p>Outer div</p>
+      <div id="middle-div">
+        <p>Middle div</p>
+        <div id="inner-div">
+          <p>Inner div</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>stopProgation()</h2>
+    <div id="parent-div">
+      <p>Parent div</p>
+      <div id="child-div">
+        <p>Child div</p>
+      </div>
+    </div>
+
+    <h2>stopImmediatePropagation()</h2>
+    <div id="random-div">
+      <p>div with two listeners</p>
+    </div>
+
+    <h2>preventDefault()</h2>
+    <form action="">
+      <p>this is a form</p>
+      <label for="name">Name: </label>
+      <input type="text" name="name" id="name" />
+      <button type="submit">Submit</button>
+    </form>
+    <br />
+    <a href="https://google.com">Google</a>
+    <script src="bubbling-capturing.js"></script>
+  </body>
+</html>
