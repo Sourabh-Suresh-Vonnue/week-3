@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D2T6</title>
+    <link rel="stylesheet" href="accordion.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Accordion</h1>
+      <div class="accordion-container">
+        <div class="accordion">
+          <button
+            id="accordion-btn-1"
+            class="accordion-button"
+            aria-expanded="false"
+            type="button"
+            aria-controls="accordion-panel-1"
+          >
+            <span class="accordion-title">Accordion 1</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content" id="accordion-panel-1" aria-labelledby="accordion-btn-1">
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam, repudiandae debitis!
+              Perspiciatis dignissimos sapiente, blanditiis qui fugiat impedit nihil. Repudiandae
+              optio, explicabo animi veniam praesentium quis facilis illo qui nemo?
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button
+            id="accordion-btn-2"
+            class="accordion-button"
+            aria-expanded="false"
+            type="button"
+            aria-controls="accordion-panel-2"
+          >
+            <span class="accordion-title">Accordion 2</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content" id="accordion-panel-2" aria-labelledby="accordion-btn-2">
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Numquam fuga earum
+              repudiandae maiores cupiditate ab alias nihil eius consequatur, qui error nulla minima
+              aspernatur repellendus quibusdam expedita dolorum necessitatibus? Nesciunt.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button
+            id="accordion-btn-3"
+            class="accordion-button"
+            aria-expanded="false"
+            type="button"
+            aria-controls="accordion-panel-3"
+          >
+            <span class="accordion-title">Accordion 3</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content" id="accordion-panel-3" aria-labelledby="accordion-btn-3">
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Numquam fuga earum
+              repudiandae maiores cupiditate ab alias nihil eius consequatur, qui error nulla minima
+              aspernatur repellendus quibusdam expedita dolorum necessitatibus? Nesciunt.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="accordion.js"></script>
+  </body>
+</html>
