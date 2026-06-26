@@ -1,0 +1,52 @@
+.body-scroll {
+  overflow: hidden;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 10px;
+  place-items: center;
+}
+
+.grid-container figure {
+  max-width: fit-content;
+}
+
+img {
+  width: 400px;
+}
+
+.fullscreen-overlay {
+  /* width: 100vw;
+  height: 90vh; */
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.521);
+  backdrop-filter: blur(5px);
+  display: none;
+  gap: 10px;
+}
+
+.fullscreen-content {
+  width: 80%;
+  height: 80%;
+  /* display: flex;
+  align-items: center; */
+}
+.fullscreen-overlay button {
+  font-size: 20px;
+}
+.fullscreen-overlay .close-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 30px;
+  width: 30px;
+  /* height: 20px; */
+  padding: 2px;
+}
