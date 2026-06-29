@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D3T6 - Shopping Cart</title>
+    <link rel="stylesheet" href="shopping-cart.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Shopping</h1>
+      <div class="two-sections">
+        <section class="product-section">
+          <h2>Products</h2>
+          <ul class="items" id="products">
+            <li data-id="101" data-name="Apple" data-price="20">
+              <span class="name">Apple</span>
+              <span class="price">20</span>
+              <button type="button">Add</button>
+            </li>
+            <li data-id="102" data-name="Banana" data-price="15">
+              <span class="name">Banana</span>
+              <span class="price">15</span>
+              <button type="button">Add</button>
+            </li>
+            <li data-id="103" data-name="Cherry" data-price="30">
+              <span class="name">Cherry</span>
+              <span class="price">30</span>
+              <button type="button">Add</button>
+            </li>
+          </ul>
+        </section>
+        <section class="cart-section">
+          <h2>Cart</h2>
+          <span class="apply-coupon">
+            Coupon 10% off on Banana
+            <button class="apply-coupon-btn" type="button">Apply Coupon</button>
+          </span>
+          <ul class="items" id="cart"></ul>
+          <span id="total-price"></span>
+          <button id="undo" type="button">Undo</button>
+        </section>
+      </div>
+    </main>
+
+    <script src="shopping-cart.js"></script>
+  </body>
+</html>
