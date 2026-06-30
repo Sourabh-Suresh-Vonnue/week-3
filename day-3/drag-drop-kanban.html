@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D3T7 - Kanban Board</title>
+    <link rel="stylesheet" href="drag-drop-kanban.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Kanban Board</h1>
+      <div class="kanban-board">
+        <section class="kanban-column">
+          <h2>To Do</h2>
+          <ul class="tasks">
+            <li class="task" draggable="true" id="task1">Task 1</li>
+            <li class="task" draggable="true" id="task2">Task 2</li>
+          </ul>
+        </section>
+        <section class="kanban-column">
+          <h2>In Progress</h2>
+          <ul class="tasks">
+            <li class="task" draggable="true" id="task3">Task 3</li>
+            <li class="task" draggable="true" id="task4">Task 4</li>
+          </ul>
+        </section>
+        <section class="kanban-column">
+          <h2>Done</h2>
+          <ul class="tasks">
+            <li class="task" draggable="true" id="task5">Task 5</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <script src="drag-drop-kanban.js"></script>
+  </body>
+</html>
