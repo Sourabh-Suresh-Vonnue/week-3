@@ -27,9 +27,18 @@
 }
 
 .tasks .task {
+  display: flex;
+  justify-content: space-between;
   padding: 10px;
   border: 1px solid black;
   text-align: center;
+}
+
+.add-task-form input {
+  font-size: 15px;
+}
+.add-task-form button {
+  font-size: 15px;
 }
 
 .drop-target {
