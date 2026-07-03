@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D4T6 - Github profile viewer</title>
+    <link rel="stylesheet" href="github-profile-viewer.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Github Profile Viewer</h1>
+      <form id="user-search-form">
+        <label for="username">Username: </label>
+        <input type="search" name="username" id="username" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div id="profile">
+        <div id="user">
+          <img id="avatar" src="" alt="avatar" />
+          <h2 id="name">Name</h2>
+          <p id="bio">bio</p>
+          <div id="location">Location</div>
+          <div id="follow">
+            <div id="followers"><span class="count"></span> follower</div>
+            <div id="following"><span class="count"></span> following</div>
+          </div>
+        </div>
+
+        <ul id="repos"></ul>
+      </div>
+    </main>
+
+    <script src="github-profile-viewer.js"></script>
+  </body>
+</html>
