@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D4T5 - Live Weather</title>
+    <link rel="stylesheet" href="live-weather.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Live Weather</h1>
+      <form id="city-search-form">
+        <label for="city">City: </label>
+        <input type="search" name="city" id="city" />
+        <button type="submit">Search</button>
+      </form>
+      <div id="error-message"></div>
+      <section id="weather-details">
+        <div id="city">
+          <div class="type-name">City:</div>
+          <div class="type-content">Berlin</div>
+        </div>
+        <div id="temperature">
+          <div class="type-name">Temperature:</div>
+          <div class="type-content">24.3</div>
+        </div>
+        <div id="wind-speed">
+          <div class="type-name">Wind Speed:</div>
+          <div class="type-content">14.6</div>
+        </div>
+        <div id="weather-code-desc">
+          <div class="type-name">Details:</div>
+          <div class="type-content">Clear sky</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="live-weather.js"></script>
+  </body>
+</html>

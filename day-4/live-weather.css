@@ -1,0 +1,70 @@
+#weather-details {
+  width: 500px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin: 10px;
+  padding: 10px;
+  background-color: rgb(248, 225, 195);
+  font-size: large;
+}
+
+#weather-details {
+  #city,
+  #temperature,
+  #wind-speed,
+  #weather-code-desc {
+    display: flex;
+    align-items: center;
+    /* width: 100%; */
+    /* padding: 15px; */
+    background-color: rgb(188, 187, 240);
+    text-align: center;
+  }
+}
+
+.type-name {
+  width: 100px;
+  /* height: 51px; */
+  padding: 15px;
+  background-color: rgb(132, 130, 236);
+}
+
+.type-content {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#error-message {
+  display: none;
+  width: 500px;
+  color: red;
+  padding: 10px;
+  margin: 10px;
+  font-size: large;
+  text-align: center;
+  background-color: rgb(233, 221, 221);
+}
+
+.loading {
+  /* background-image: linear-gradient(
+    to bottom right,
+    rgb(188, 187, 240) 40%,
+    white 45%,
+    rgb(188, 187, 240) 100%
+  ); */
+  animation: skeleton-loading 1s linear infinite alternate;
+}
+
+@keyframes skeleton-loading {
+  from {
+    background-color: hsl(200, 20%, 80%);
+  }
+  to {
+    background-color: hsl(200, 20%, 95%);
+  }
+}
