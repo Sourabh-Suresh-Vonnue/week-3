@@ -1,0 +1,16 @@
+.accordion {
+  width: 500px;
+  background-color: antiquewhite;
+}
+.accordion-button {
+  width: 100%;
+  padding: 5px;
+  display: flex;
+}
+.accordion-button .accordion-title {
+  flex: 1;
+}
+.accordion-content {
+  display: none;
+  padding: 10px;
+}
