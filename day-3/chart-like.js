@@ -37,11 +37,20 @@ function tempChangeContainerSize() {
 // matchMedia
 mediaQueryListLT768px = matchMedia('(width < 768px)');
 
-if (mediaQueryListLT768px.matches) {
-  console.log('viewport crossed 768px');
+function isLT768px(event) {
+  if (event.matches) {
+    console.log('viewport crossed 768px');
+  }
 }
+mediaQueryListLT768px.addEventListener('change', isLT768px);
+isLT768px(mediaQueryListLT768px);
 
 mediaQueryListGT1024px = matchMedia('(width > 1024px)');
-if (mediaQueryListGT1024px.matches) {
-  console.log('viewport crossed 1024px');
+
+function isGT1024px(event) {
+  if (event.matches) {
+    console.log('viewport crossed 1024px');
+  }
 }
+mediaQueryListGT1024px.addEventListener('change', isGT1024px);
+isGT1024px(mediaQueryListGT1024px);

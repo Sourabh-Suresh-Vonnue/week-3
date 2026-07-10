@@ -20,3 +20,10 @@
   outline: 1px solid black;
   text-align: center;
 }
+
+@media screen and (width > 1024px) {
+  .chart-like {
+    width: 600px;
+    height: 600px;
+  }
+}
