@@ -218,3 +218,94 @@ function loadReplies(comment) {
   });
   return commetEle;
 }
+
+// MutationObserver
+const blogSection = document.querySelector('#blogs');
+
+/**
+ *
+ * @param {Array<MutationRecord>} mutationList
+ */
+function blogArticleAddedMObserver(mutationList) {
+  const mutation = mutationList[0];
+  if (mutation.type == 'childList') {
+    mutation.addedNodes.forEach((newArticle) => {
+      observer.observe(newArticle);
+    });
+  }
+}
+const blogMutationObserver = new MutationObserver(blogArticleAddedMObserver);
+blogMutationObserver.observe(blogSection, { childList: true });
+
+// testing animation by adding new article
+function addTempNewArticle() {
+  let tempNewArticle = document.createElement('article');
+  tempNewArticle.classList.add('a4');
+  tempNewArticle.innerHTML = `<h2>New Article</h2>
+          <time datetime="2026-07-07">7<sup>th</sup> July 2026</time>
+          <section>
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita asperiores quibusdam
+            dolorum deleniti praesentium facere optio animi sunt cupiditate quidem, similique,
+            mollitia dolorem illo laborum voluptas. Voluptate similique maiores enim numquam ea
+            facilis voluptates delectus non. Eaque corporis voluptas neque repellat iste, illum nisi
+            dolorem ut consequatur laudantium soluta sint facilis ipsum recusandae omnis qui
+            blanditiis! Ipsum maxime quia iicta tenetur expedita, minima iure rerum odio aliquam
+            reiciendis excepturi ipsa quod esse? Sequi ex iste odio perspiciatis eum ratione
+            voluptatum optio sapiente aliquam, distinctio, ut veniam beatae temporibus, inventore
+            quis. Eum quo accusantium iusto eius nisi quaerat mollitia provident pariatur eligendi id
+            maxime, ab perferendis adipisci molestias ducimus reprehenderit similique ex hic cum natus
+            laboriosam explicabo magnam veniam facilis. Modi, nesciunt rerum. Dolorem maiores
+            reprehenderit asperiores rem earum!
+            </p>
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita asperiores quibusdam
+            dolorum deleniti praesentium facere optio animi sunt cupiditate quidem, similique,
+            mollitia dolorem illo laborum voluptas. Voluptate similique maiores enim numquam ea
+            facilis voluptates delectus non. Eaque corporis voluptas neque repellat iste, illum nisi
+            dolorem ut consequatur laudantolestias ducimus reprehenderit similique ex hic cum natus
+            laboriosam explicabo magnam veniam facilis. Modi, nesciunt rerum. Dolorem maiores
+            reprehenderit asperiores rem earum!
+            </p>
+          </section>
+          <footer>Author: <span>Lorem</span> | Category: <a href="">c</a></footer>
+          <section class="comments">
+            <details>
+              <summary>Comments</summary>
+              <form class="comment-form">
+                <input type="text" name="comment-form-commenter" id="" placeholder="name" />
+                <textarea
+                  name="comment-form-comment"
+                  id=""
+                  placeholder="Leave a comment"
+                ></textarea>
+                <button type="submit">Comment</button>
+              </form>
+              <ul></ul>
+            </details>
+          </section>`;
+
+  document.querySelector('#blogs').appendChild(tempNewArticle);
+}
+
+/**
+ *
+ * @param {Array<MutationRecord>} mutationList
+ */
+function DOMchangeMObserver(mutationList) {
+  mutationList.forEach((mutation) => {
+    // console.log('DOM changed', mutation);
+    if (mutation.type == 'childList') {
+      if (mutation.addedNodes.length > 0) {
+        console.log('DOM change: element added');
+      }
+      if (mutation.removedNodes.length > 0) {
+        console.log('DOM change: element deleted');
+      }
+    } else if (mutation.type == 'attributes') {
+      console.log('DOM change: attribute(s) changed');
+    }
+  });
+}
+const DOMMutationObserver = new MutationObserver(DOMchangeMObserver);
+DOMMutationObserver.observe(document, { attributes: true, childList: true, subtree: true });
