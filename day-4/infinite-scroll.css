@@ -1,0 +1,76 @@
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#posts-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#posts {
+  display: flex;
+  max-width: 600px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background-color: antiquewhite;
+  box-shadow: 0 0 5px blue;
+}
+
+.post {
+  min-height: 150px;
+  padding: 10px;
+  background-color: rgb(94, 139, 124);
+}
+
+.sentinel {
+  width: 100%;
+  min-height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid black;
+  margin-top: 10px;
+}
+
+.loading-spinner {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 15px solid gray;
+  border-top: 15px solid blue;
+  margin: 10px;
+  animation: spinning-loading-animation 1s linear infinite;
+  display: none;
+  margin-top: -70px;
+}
+
+@keyframes spinning-loading-animation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#end {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 0, 0, 0.493);
+  display: none;
+}
+
+.retry-btn {
+  display: none;
+  margin-top: -50px;
+}
