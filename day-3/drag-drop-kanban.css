@@ -1,0 +1,66 @@
+.kanban-board {
+  display: flex;
+  gap: 10px;
+}
+
+.kanban-column {
+  width: 400px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  align-items: center;
+  padding: 10px;
+  background-color: antiquewhite;
+  font-size: large;
+}
+.kanban-column h2 {
+  margin-bottom: 0;
+}
+
+.tasks {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+}
+
+.tasks .task {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border: 1px solid black;
+  text-align: center;
+}
+
+.add-task-form input {
+  font-size: 15px;
+}
+.add-task-form button {
+  font-size: 15px;
+}
+
+.drop-target {
+  background-color: rgb(211, 156, 83);
+}
+
+.picked-up {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 255, 0.7),
+    0 4px 12px rgb(0, 0, 255, 0.5);
+}
+.animation-slideIn {
+  animation: slideIn 1s;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
