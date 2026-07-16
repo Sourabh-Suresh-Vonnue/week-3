@@ -1,0 +1,9 @@
+{
+  "todoList": [
+    {
+      "taskId": "task1",
+      "task": "Task 1",
+      "type": "kanban-to-do"
+    }
+  ]
+}
