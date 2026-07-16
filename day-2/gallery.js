@@ -147,3 +147,46 @@ function swipeImageNav() {
     }
   }
 }
+
+/**
+ *
+ * @param {Array<IntersectionObserverEntry>} entries
+ */
+function loadImage(entries) {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const image = entry.target;
+      image.src = image.dataset.src;
+      imageObserver.unobserve(image);
+    }
+  });
+}
+const imageObserver = new IntersectionObserver(loadImage);
+
+const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+
+lazyImages.forEach((lazyImage) => imageObserver.observe(lazyImage));
+
+/**
+ *
+ * @param {Array<IntersectionObserverEntry>} entries
+ */
+function stickySectionHeader(entries) {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      const sectionHeader = entry.target.querySelector('h2');
+      miniHeader.textContent = sectionHeader.textContent;
+      miniHeader.style.display = 'block';
+    }
+  });
+}
+
+const sectionHeaderOberver = new IntersectionObserver(stickySectionHeader, {
+  root: null,
+  rootMargin: '-70px 0px -720px 0px',
+});
+const imagesSections = document.querySelectorAll('.images-section');
+
+imagesSections.forEach((imagesSection) => sectionHeaderOberver.observe(imagesSection));
+
+let miniHeader = document.querySelector('.mini-header');
