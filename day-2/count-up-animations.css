@@ -32,3 +32,51 @@ main {
   font-size: 50px;
   background-color: rgb(64, 179, 64);
 }
+
+/* Progress bar */
+.progress-container {
+  width: 200px;
+  height: 10px;
+  margin: 10px;
+  background-color: aliceblue;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background-color: green;
+}
+
+.animation-eg {
+  width: 300px;
+  height: 300px;
+  margin: 20px;
+  background-color: aqua;
+  position: relative;
+  will-change: auto;
+}
+
+.animation-1 {
+  animation: ani1 1s;
+}
+.animation-2 {
+  animation: ani2 1s;
+}
+
+@keyframes ani1 {
+  to {
+    top: 0;
+  }
+  from {
+    top: 50px;
+  }
+}
+
+@keyframes ani2 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100px);
+  }
+}
