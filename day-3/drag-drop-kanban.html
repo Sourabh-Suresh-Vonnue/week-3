@@ -5,39 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>D3T7 - Kanban Board</title>
     <link rel="stylesheet" href="drag-drop-kanban.css" />
+    <script src="drag-drop-kanban.js" type="module"></script>
   </head>
   <body>
     <main>
       <h1>Kanban Board</h1>
       <div class="kanban-board" data-largest-task-id="5">
-        <section class="kanban-column">
+        <section class="kanban-column" id="kanban-to-do">
           <h2>To Do</h2>
           <ul class="tasks">
-            <li class="task" draggable="true" id="task1">
+            <!-- <li class="task" draggable="true" id="task1">
               <span>Task 1</span>
               <button class="take-del-btn" type="button">&Cross;</button>
             </li>
             <li class="task" draggable="true" id="task2">
               <span>Task 2</span>
               <button class="take-del-btn" type="button">&Cross;</button>
-            </li>
+            </li> -->
           </ul>
           <form class="add-task-form">
             <input type="text" name="todoInput" id="todo-input" placeholder="Add task to To Do" />
             <button type="submit">Add</button>
           </form>
         </section>
-        <section class="kanban-column">
+        <section class="kanban-column" id="kanban-in-progress">
           <h2>In Progress</h2>
           <ul class="tasks">
-            <li class="task" draggable="true" id="task3">
+            <!-- <li class="task" draggable="true" id="task3">
               <span>Task 3</span>
               <button class="take-del-btn" type="button">&Cross;</button>
             </li>
             <li class="task" draggable="true" id="task4">
               <span>Task 4</span>
               <button class="take-del-btn" type="button">&Cross;</button>
-            </li>
+            </li> -->
           </ul>
           <form class="add-task-form">
             <input
@@ -49,13 +50,13 @@
             <button type="submit">Add</button>
           </form>
         </section>
-        <section class="kanban-column">
+        <section class="kanban-column" id="kanban-done">
           <h2>Done</h2>
           <ul class="tasks">
-            <li class="task" draggable="true" id="task5">
+            <!-- <li class="task" draggable="true" id="task5">
               <span>Task 5</span>
               <button class="take-del-btn" type="button">&Cross;</button>
-            </li>
+            </li> -->
           </ul>
           <form class="add-task-form">
             <input type="text" name="todoInput" id="todo-input" placeholder="Add task to Done" />
@@ -64,7 +65,5 @@
         </section>
       </div>
     </main>
-
-    <script src="drag-drop-kanban.js"></script>
   </body>
 </html>

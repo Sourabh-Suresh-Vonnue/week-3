@@ -1,11 +1,39 @@
+import {
+  addRecord,
+  getRecord,
+  getAllRecords,
+  deleteRecord,
+  updateRecord,
+} from './kanban-indexeddb.js';
+
+import './kanban-sync-online.js';
+import { syncTask } from './kanban-sync-online.js';
+
 let kanbanBoard = document.querySelector('.kanban-board');
 
-let kanbanBoardLocalStorage = localStorage.getItem('kanban');
-let dataTasksId = localStorage.getItem('dataTasksId');
-if (kanbanBoardLocalStorage != '') {
-  kanbanBoard.innerHTML = kanbanBoardLocalStorage;
-  kanbanBoard.dataset.largestTaskId = dataTasksId;
-}
+// let kanbanBoardLocalStorage = localStorage.getItem('kanban');
+// let dataTasksId = localStorage.getItem('dataTasksId');
+// if (kanbanBoardLocalStorage && dataTasksId) {
+//   kanbanBoard.innerHTML = kanbanBoardLocalStorage;
+//   kanbanBoard.dataset.largestTaskId = dataTasksId;
+// }
+window.addEventListener('DOMContentLoaded', async () => {
+  const tasksFromOnline = await syncTask(null, 'get');
+  let largestTaskId = 0;
+  try {
+    tasksFromOnline.forEach(async (task) => {
+      const existingTask = createNewTaskElement(task.task, task.taskId.at(-1));
+      document.getElementById(task.type).children[1].appendChild(existingTask);
+      if (task.taskId.at(-1) > largestTaskId) largestTaskId = task.taskId.at(-1);
+      try {
+        await addRecord(task);
+      } catch (error) {}
+    });
+  } catch (error) {
+    console.log(error);
+  }
+  kanbanBoard.dataset.largestTaskId = largestTaskId;
+});
 
 const kanbanColumns = Array.from(document.getElementsByClassName('kanban-column'));
 const taskCards = Array.from(document.getElementsByClassName('task'));
@@ -25,12 +53,20 @@ kanbanColumns.forEach((kanbanColumn) => {
 
     const movedTaskId = event.dataTransfer.getData('text/plain');
     const movedTask = document.getElementById(movedTaskId);
-    kanbanColumn.children[1].appendChild(movedTask);
 
-    const parentKanbanColumn = event.target.closest('.kanban-column');
-    parentKanbanColumn.classList.remove('drop-target');
-    localStorage.setItem('kanban', kanbanBoard.innerHTML);
-    localStorage.setItem('dataTasksId', kanbanBoard.dataset.largestTaskId);
+    try {
+      const taskDBUpdates = { type: kanbanColumn.id };
+      updateRecord(movedTaskId, taskDBUpdates);
+      kanbanColumn.children[1].appendChild(movedTask);
+      syncTask({ taskId: movedTaskId, taskUpdates: taskDBUpdates }, 'patch');
+    } catch (error) {
+      console.log(error);
+    }
+
+    // const parentKanbanColumn = event.target.closest('.kanban-column');
+    kanbanColumn.classList.remove('drop-target');
+    // localStorage.setItem('kanban', kanbanBoard.innerHTML);
+    // localStorage.setItem('dataTasksId', kanbanBoard.dataset.largestTaskId);
   });
 
   kanbanColumn.addEventListener('dragenter', (event) => {
@@ -76,10 +112,18 @@ function keyBoardMove(event) {
         }
       } else if (kanbanColumns.includes(document.activeElement)) {
         if (currTask) {
-          event.target.children[1].appendChild(currTask);
+          try {
+            const taskDBUpdates = { type: event.target.id };
+            updateRecord(currTask.id, taskDBUpdates);
+            event.target.children[1].appendChild(currTask);
+            syncTask({ taskId: currTask.id, taskUpdates: taskDBUpdates }, 'patch');
+          } catch (error) {
+            console.log(error);
+          }
+
           currTask.classList.toggle('picked-up');
-          localStorage.setItem('kanban', kanbanBoard.innerHTML);
-          localStorage.setItem('dataTasksId', kanbanBoard.dataset.largestTaskId);
+          // localStorage.setItem('kanban', kanbanBoard.innerHTML);
+          // localStorage.setItem('dataTasksId', kanbanBoard.dataset.largestTaskId);
           currTask = null;
         }
       }
@@ -114,18 +158,30 @@ addTaskForms.forEach((addTaskForm) => {
     const newTask = createNewTaskElement(task);
 
     const parentKanbanColumn = event.target.closest('.kanban-column');
-    parentKanbanColumn.children[1].appendChild(newTask);
-    localStorage.setItem('kanban', kanbanBoard.innerHTML);
-    localStorage.setItem('dataTasksId', kanbanBoard.dataset.largestTaskId);
+
+    try {
+      const taskDB = { taskId: newTask.id, task: task, type: parentKanbanColumn.id };
+      addRecord(taskDB);
+      parentKanbanColumn.children[1].appendChild(newTask);
+      syncTask(taskDB, 'post');
+    } catch (error) {
+      console.log(error);
+    }
+
+    event.target.reset();
+    // localStorage.setItem('kanban', kanbanBoard.innerHTML);
+    // localStorage.setItem('dataTasksId', kanbanBoard.dataset.largestTaskId);
   });
 });
 
-function createNewTaskElement(task) {
+function createNewTaskElement(task, id = null) {
   let newTask = document.createElement('li');
   newTask.classList.add('task');
   newTask.setAttribute('draggable', true);
 
-  const nextTaskId = Number(kanbanBoard.dataset.largestTaskId) + 1;
+  let nextTaskId;
+  if (!id) nextTaskId = Number(kanbanBoard.dataset.largestTaskId) + 1;
+  else nextTaskId = id;
   newTask.id = 'task' + nextTaskId;
   kanbanBoard.dataset.largestTaskId = nextTaskId;
   newTask.innerHTML = `<span></span>
@@ -151,7 +207,14 @@ taskDelBtns.forEach((taskDelBtn) => {
 });
 function delTask(event) {
   const task = event.target.closest('.task');
-  task.remove();
-  localStorage.setItem('kanban', kanbanBoard.innerHTML);
-  localStorage.setItem('dataTasksId', kanbanBoard.dataset.largestTaskId);
+
+  try {
+    deleteRecord(task.id);
+    task.remove();
+    syncTask({ taskId: task.id }, 'delete');
+  } catch (error) {
+    console.log(error);
+  }
+  // localStorage.setItem('kanban', kanbanBoard.innerHTML);
+  // localStorage.setItem('dataTasksId', kanbanBoard.dataset.largestTaskId);
 }
