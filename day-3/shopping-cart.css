@@ -1,0 +1,56 @@
+main .two-sections {
+  display: flex;
+  justify-content: space-around;
+  gap: 30px;
+}
+main .two-sections section {
+  /* flex: 1; */
+  width: fit-content;
+  padding: 20px;
+  background-color: antiquewhite;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  align-items: center;
+}
+/* .product-section {
+  flex: 1;
+  background-color: antiquewhite;
+}
+.cart-section {
+  flex: 1;
+  background-color: antiquewhite;
+} */
+
+.items {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+}
+.items > li {
+  display: flex;
+  gap: 20px;
+  padding: 10px;
+  align-items: center;
+  border: 1px solid black;
+  /* flex-direction: column; */
+}
+.items > li::before {
+  content: '-';
+}
+.items > li span.price::before {
+  content: 'Price: ';
+}
+.items > li button {
+  width: fit-content;
+}
+
+.items > li span.quantity::before {
+  content: 'Quantity: ';
+}
+
+span.update-qty input {
+  width: 50px;
+}
