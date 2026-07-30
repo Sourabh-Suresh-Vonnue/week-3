@@ -74,7 +74,7 @@ class FormValidator {
   }
 
   validateAll() {
-    let inputFields = Array.from(form.getElementsByTagName('input'));
+    let inputFields = Array.from(this.form.getElementsByTagName('input'));
     let isInvalid = inputFields
       .map((inputField) => this.validateInputField(inputField))
       .some((valid) => !valid);
