@@ -1,0 +1,25 @@
+ul#to-do-list {
+  list-style-type: none;
+  padding-left: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 10px;
+}
+ul#to-do-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ul#to-do-list input[type='checkbox'] {
+  margin-right: -5px;
+}
+ul#to-do-list li button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+}
+ul#to-do-list li span {
+  padding: 5px;
+}

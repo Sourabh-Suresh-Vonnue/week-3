@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D2T2 - To-Do-List</title>
+    <link rel="stylesheet" href="to-do-list.css" />
+  </head>
+  <body>
+    <main>
+      <h1>To-Do-List</h1>
+      <form id="add-task">
+        <label for="task">Task: </label>
+        <input type="text" name="task" id="task-ip" required />
+        <button type="submit">Add Task</button>
+      </form>
+      <ul id="to-do-list">
+        <li class="task-item">
+          <input type="checkbox" /><span>Task 1</span>
+          <button class="del-btn" type="button">&#128473;</button>
+          <button class="edit-btn" type="button">&#128393;</button>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" /><span>Task 2</span>
+          <button class="del-btn" type="button">&#128473;</button>
+          <button class="edit-btn" type="button">&#128393;</button>
+        </li>
+        <li class="task-item">
+          <input type="checkbox" /><span>Task 3</span>
+          <button class="del-btn" type="button">&#128473;</button>
+          <button class="edit-btn" type="button">&#128393;</button>
+        </li>
+      </ul>
+    </main>
+
+    <script src="to-do-list.js"></script>
+  </body>
+</html>
