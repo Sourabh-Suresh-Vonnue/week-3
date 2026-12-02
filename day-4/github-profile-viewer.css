@@ -1,0 +1,72 @@
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+#user-search-form {
+  margin: 10px;
+  font-size: large;
+}
+
+#profile {
+  width: 98%;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  margin: 10px;
+  background-color: antiquewhite;
+}
+
+#profile #user {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  /* text-align: center; */
+}
+#profile #repos {
+  flex: 2;
+}
+
+#profile img {
+  width: 275px;
+  height: 275px;
+  border-radius: 50%;
+  border: 1px solid black;
+  box-shadow: 0 0 6px rgb(0, 0, 0);
+}
+#user * {
+  padding: 5px;
+  margin: 0;
+}
+
+#follow {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+}
+
+#repos {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+#repos .repo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 10px;
+  background-color: aliceblue;
+}
+
+#repos .repo > * {
+  margin: 5px;
+}
